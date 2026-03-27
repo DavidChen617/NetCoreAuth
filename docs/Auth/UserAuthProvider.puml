@@ -1,0 +1,18 @@
+@startuml
+class UserAuthProvider {
+    + UserId : Guid <<get>>
+    + Provider : Provider <<get>>
+    + ProviderUserId : string? <<get>>
+    + PasswordHash : string? <<get>>
+    + UpdatedAt : DateTime? <<get>>
+    - UserAuthProvider()
+    + {static} Create(userId:Guid, provider:Provider, passwordHash:string?, providerUserId:string?) : UserAuthProvider
+    + Update(passwordHash:string) : void
+}
+enum Provider {
+    Local,
+    Google,
+    Line,
+}
+BaseEntity <|-- UserAuthProvider
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+class RefreshToken {
+    + UserId : Guid <<get>>
+    + Token : string <<get>>
+    + IsRevoked : bool <<get>>
+    + ExpiresAt : DateTime <<get>>
+    - RefreshToken()
+    + {static} Create(userId:Guid, token:string, expiresAt:DateTime) : RefreshToken
+    + RevokeToken() : void
+}
+BaseEntity <|-- RefreshToken
+@enduml

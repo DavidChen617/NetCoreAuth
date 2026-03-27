@@ -1,0 +1,77 @@
+@startuml                         
+  package "UserAggregate" {                                                                                                                             
+      class User {
+          + Id: Guid                                                                                                                             
+          + Name: string
+          + Email: string
+          + CreatedAt: DateTime
+          + UpdatedAt: DateTime? 
+          + {static} Create(email: string, name: string): User                                                                                                                
+      }
+                                                                                                                                                 
+      class UserAuthProvider {
+          + Id: Guid
+          + UserId: Guid
+          + Provider: Provider
+          + ProviderUserId: string?
+          + PasswordHash: string?                                                                                                                
+          + CreatedAt: DateTime
+          + UpdatedAt: DateTime
+          + {static} Create(userId: Guid, provider: Provider, passwordHash: string?, providerId: string?): UserAuthProvider
+          + Update(passwordHash: string)
+      }                                                                                                                                          
+              
+      class RefreshToken {
+          + Id: Guid
+          + UserId: Guid
+          + HashedToken: string
+          + IsRevoked: bool                                                                                                                      
+          + ExpiresAt: DateTime
+          + CreatedAt: DateTime
+          + {static} Create(userId: Guid, HashedToken: string, expiresAt: DateTime) 
+          + RevokeToken()                                                                                                            
+      }       
+      
+      enum Provider {
+          Local
+          Google
+          Line
+      }
+      
+      User "1" -- "0..*" UserAuthProvider
+      User "1" -- "0..*" RefreshToken
+  }
+  
+  package "AuthService"{
+    interface IPasswordHasher {
+       HashPassword(string password): string;
+       VerifyPassword(string password, string passwordHash): bool;
+    }
+    
+    interface ITokenGenerator{
+       GenerateAccessToken(userId: Guid, email: string): string;
+       GenerateRefreshToken(): string;
+    }
+  }
+  
+  package "Repository"{
+    interface IUserRepository{
+       FindByIdAsync(id: Guid): Task<User?>;
+       FindByEmailAsync(email: string): Task<User?> 
+       AddAsync(user: User): Task;
+    }
+    interface IUserAuthProviderRepository{
+        FindByUserIdAsync(Guid userId): List<UserAuthProvider>;
+        FindByProviderAsync(provider: Provider, providerUserId: string): Task<UserAuthProvider?>
+        AddAsync(userAuthProvider: UserAuthProvider): Task;
+        Update(userAuthProvider: UserAuthProvider): Task;
+    }
+    interface IRefreshTokenRepository{
+        FindByHashedTokenAsync(hashedToken: string): Task<RefreshToken?>
+        AddAsync(refreshToken: RefreshToken: Task;
+        Update(refreshToken: RefreshToken): Task;
+    }
+  }
+  
+@enduml
+  

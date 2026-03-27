@@ -1,0 +1,15 @@
+@startuml
+class User {
+    + Name : string <<get>>
+    + Email : Email <<get>>
+    + UpdatedAt : DateTime? <<get>>
+    + Role : Role <<get>>
+    - User()
+    + {static} Create(email:string, name:string) : User
+}
+enum Role {
+    User,
+    Admin,
+}
+BaseEntity <|-- User
+@enduml
