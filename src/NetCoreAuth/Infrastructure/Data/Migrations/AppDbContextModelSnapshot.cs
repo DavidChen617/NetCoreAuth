@@ -8,7 +8,7 @@ using NetCoreAuth.Infrastructure.Data;
 
 #nullable disable
 
-namespace NetCoreAuth.Infrastructure.Data
+namespace NetCoreAuth.Infrastructure.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
